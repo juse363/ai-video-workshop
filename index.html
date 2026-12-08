@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10131c">
-  <meta name="description" content="AI 视频工坊：面向手机浏览器的开源文生视频项目原型。">
-  <title>AI 视频工坊</title>
+  <meta name="description" content="AI 视频工坊：云端 AI 视频生成入口与本地普通视频编辑工具。">
+  <title>AI 视频工坊｜云端 AI 生成</title>
   <style>
     :root{color-scheme:dark;--bg:#10131c;--panel:#191e2b;--line:#30384b;--muted:#9ca8bd;--text:#f4f6fb;--accent:#8b7cff;--cyan:#61d8d1}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 420px at 90% -10%,#342d68 0%,transparent 60%),var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -18,14 +18,24 @@
     button.generate{width:100%;border:0;border-radius:13px;padding:15px;margin-top:22px;background:linear-gradient(100deg,var(--accent),#6b9cfb);color:white;font-size:16px;font-weight:750}
     button:active{transform:scale(.99)}.result{display:none;margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:13px;color:#f7df9b;background:#302a1d;font-size:13px}
     footer{color:var(--muted);font-size:12px;text-align:center;margin:22px 8px}a{color:#b9b0ff}
+
+    .cloud-panel{margin-bottom:18px;border:1px solid #426b83;background:linear-gradient(145deg,#172d3b,#191e2b 72%);border-radius:20px;padding:19px;box-shadow:0 16px 45px #0003}.cloud-panel h2{font-size:19px;margin:0 0 7px}.cloud-panel p{font-size:13px;color:#c3d3df;margin:7px 0}.cloud-cta{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;border-radius:12px;padding:14px 16px;margin-top:14px;background:linear-gradient(100deg,#46b6a9,#4b91d4);color:#07151b;font-weight:800}.cloud-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.cloud-meta span{font-size:11px;border:1px solid #456274;border-radius:99px;padding:5px 9px;color:#d8e9f2}.cloud-warning{font-size:12px!important;color:#f1d59b!important;margin-top:12px!important}
     @media(max-width:480px){main{padding:22px 14px 40px}.panel{padding:16px}.row{grid-template-columns:1fr}.preview-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
   </style>
 </head>
 <body>
 <main>
   <header class="top"><div class="logo">▶</div><div><h1>AI 视频工坊</h1><div class="sub">把文字，变成你的下一段影像</div></div></header>
+  <section class="cloud-panel" aria-labelledby="cloudTitle">
+    <h2 id="cloudTitle">☁️ 真正的 AI 视频生成（云端）</h2>
+    <p>使用 LoreMotion 的免费云端模型生成真实动态画面，不需要你的东芝笔记本运行 AI 模型。</p>
+    <div class="cloud-meta"><span>MiniMax H3</span><span>480P 最长 15 秒</span><span>文生视频 / 图生视频</span><span>官方称免费无限</span></div>
+    <a class="cloud-cta" href="https://loremotion.com/generate/" target="_blank" rel="noopener noreferrer">打开云端 AI 视频生成器 ↗</a>
+    <p>打开后选择免费模型 <strong>MiniMax H3</strong>，分辨率选 480P，时长选 15 秒；输入提示词，或上传参考图片，然后生成并下载 MP4。</p>
+    <p class="cloud-warning">重要说明：这是安全的官方网页跳转接入，不是 API 直连。LoreMotion 目前没有公开给本项目使用的免费无限 API，因此生成任务在 LoreMotion 网站完成；本工坊不会收集你的账号或密钥。免费队列和平台政策可能变化。</p>
+  </section>
   <section class="panel">
-    <div class="notice">🚧 <strong>开发预览版</strong><br>第一阶段：使用你自己的图片，在浏览器本地制作带动态运镜的幻灯片视频。不上传图片、不调用付费 API、不租用算力。此功能不是 AI 文生视频。可选择自动推拉、横移和斜向运镜，并添加电影画幅与暗角效果。</div>
+    <div class="notice">🚧 <strong>开发预览版</strong><br>辅助工具：使用你自己的图片，在浏览器本地制作带动态运镜的普通图片视频。不上传图片、不调用付费 API、不租用算力。此功能不是 AI 文生视频。可选择自动推拉、横移和斜向运镜，并添加电影画幅与暗角效果。</div>
     <label for="prompt">描述你想生成的画面</label>
     <textarea id="prompt" maxlength="2000" placeholder="例如：雨后的未来城市街道，霓虹灯倒映在湿润的地面，一位撑着透明雨伞的行人缓缓走过，电影感镜头……"></textarea>
 
@@ -220,7 +230,7 @@
     const look=document.getElementById('look').value;
     if(selectedImages.length===0){
       message.style.display='block';
-      message.textContent='请先添加至少 1 张图片。第一阶段使用图片制作视频，不会凭空生成 AI 画面。';
+      message.textContent='请先添加至少 1 张图片。本地编辑器使用图片制作普通视频，不会凭空生成 AI 画面。';
       return;
     }
     if(!HTMLCanvasElement.prototype.captureStream||!window.MediaRecorder){
