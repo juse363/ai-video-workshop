@@ -13,7 +13,7 @@
     h1{font-size:25px;margin:0;letter-spacing:.2px}.sub{color:var(--muted);font-size:13px;margin-top:2px}.panel{background:rgba(25,30,43,.94);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 16px 45px #0003}
     .notice{border:1px solid #7668d8;background:#29264a;border-radius:14px;padding:13px 14px;color:#e4e0ff;font-size:13px;margin-bottom:18px}
     label{display:block;font-weight:650;margin:18px 0 8px}.hint{font-size:12px;color:var(--muted);font-weight:400}textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;background:#111622;color:var(--text);font:inherit;padding:13px;outline:none}textarea{min-height:132px;resize:vertical}textarea:focus,select:focus{border-color:var(--accent)}
-    .upload-box{border:1px dashed #59627c;border-radius:14px;background:#131927;padding:16px;text-align:center}.upload-icon{font-size:26px;margin-bottom:5px}.upload-copy{font-size:13px;color:var(--muted);margin:0 0 12px}.upload-button{display:inline-flex;align-items:center;justify-content:center;width:auto;margin:0;padding:10px 16px;border:1px solid #6258a8;border-radius:10px;background:#29264a;color:#eeeaff;font-size:14px;font-weight:650;cursor:pointer}.upload-button:active{transform:scale(.99)}.file-input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}.preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px;text-align:left}.preview-item{position:relative;min-width:0}.preview-item img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.remove-image{position:absolute;top:5px;right:5px;width:26px;height:26px;margin:0;padding:0;border-radius:50%;background:#111a;color:white;font-size:17px;line-height:1;cursor:pointer}.file-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:11px;margin-top:4px}.upload-status{font-size:12px;color:var(--muted);margin:10px 0 0}
+    .upload-box{border:1px dashed #59627c;border-radius:14px;background:#131927;padding:16px;text-align:center}.upload-icon{font-size:26px;margin-bottom:5px}.upload-copy{font-size:13px;color:var(--muted);margin:0 0 12px}.upload-button{display:inline-flex;align-items:center;justify-content:center;width:auto;margin:0;padding:10px 16px;border:1px solid #6258a8;border-radius:10px;background:#29264a;color:#eeeaff;font-size:14px;font-weight:650;cursor:pointer}.upload-button:active{transform:scale(.99)}.file-input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}.preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px;text-align:left}.preview-item{position:relative;min-width:0}.preview-item img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.remove-image{position:absolute;top:5px;right:5px;width:26px;height:26px;margin:0;padding:0;border-radius:50%;background:#111a;color:white;font-size:17px;line-height:1;cursor:pointer}.file-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:11px;margin-top:4px}.upload-status{font-size:12px;color:var(--muted);margin:10px 0 0}.output{display:none;margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#111622}.output video{width:100%;border-radius:10px;background:#05070b}.progress-track{height:8px;border-radius:99px;background:#30384b;overflow:hidden;margin:10px 0}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--cyan));transition:width .15s}.secondary{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:#202638;color:var(--text);font-weight:650}.small-note{font-size:12px;color:var(--muted)}
     .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pill{border:1px solid #3c4560;border-radius:999px;padding:7px 11px;color:#d8dcf0;font-size:12px;display:inline-block;margin:5px 5px 0 0}
     button.generate{width:100%;border:0;border-radius:13px;padding:15px;margin-top:22px;background:linear-gradient(100deg,var(--accent),#6b9cfb);color:white;font-size:16px;font-weight:750}
     button:active{transform:scale(.99)}.result{display:none;margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:13px;color:#f7df9b;background:#302a1d;font-size:13px}
@@ -25,7 +25,7 @@
 <main>
   <header class="top"><div class="logo">▶</div><div><h1>AI 视频工坊</h1><div class="sub">把文字，变成你的下一段影像</div></div></header>
   <section class="panel">
-    <div class="notice">🚧 <strong>开发预览版</strong><br>这是项目的手机端界面原型，尚未连接 AI 推理服务。当前不会伪造生成结果，也不会向你收取费用。</div>
+    <div class="notice">🚧 <strong>开发预览版</strong><br>第一阶段：使用你自己的图片，在浏览器本地制作带动态运镜的幻灯片视频。不上传图片、不调用付费 API、不租用算力。此功能不是 AI 文生视频。</div>
     <label for="prompt">描述你想生成的画面</label>
     <textarea id="prompt" maxlength="2000" placeholder="例如：雨后的未来城市街道，霓虹灯倒映在湿润的地面，一位撑着透明雨伞的行人缓缓走过，电影感镜头……"></textarea>
 
@@ -45,10 +45,16 @@
     </div>
     <label>项目承诺</label>
     <span class="pill">至少 15 秒</span><span class="pill">不接付费 API</span><span class="pill">不租付费算力</span><span class="pill">不添加平台水印</span>
-    <button class="generate" id="generate" type="button">生成视频（服务尚未接入）</button>
+    <button class="generate" id="generate" type="button">制作视频（本地免费）</button>
     <div class="result" id="message" role="status"></div>
+    <section class="output" id="output" aria-live="polite">
+      <strong>视频预览</strong>
+      <p class="small-note" id="outputInfo">视频将在本机浏览器中制作。</p>
+      <video id="videoPreview" controls playsinline></video>
+      <a id="downloadLink" class="upload-button" style="display:none;text-decoration:none;margin-top:12px" download="ai-video-workshop.webm">下载视频</a>
+    </section>
   </section>
-  <footer>开源项目原型 · <a href="https://github.com/juse363/ai-video-workshop">查看 GitHub 仓库</a><br>网页托管不等于 AI 模型推理；真正生成需要可用的本地算力。</footer>
+  <footer>免费本地视频制作工具 · <a href="https://github.com/juse363/ai-video-workshop">查看 GitHub 仓库</a><br>当前为图片轮播与动态运镜，不是 AI 文生视频；图片只在本机浏览器处理。</footer>
 </main>
 <script>
   const button=document.getElementById('generate');
@@ -56,7 +62,12 @@
   const imageInput=document.getElementById('imageInput');
   const previewGrid=document.getElementById('previewGrid');
   const uploadStatus=document.getElementById('uploadStatus');
+  const output=document.getElementById('output');
+  const outputInfo=document.getElementById('outputInfo');
+  const videoPreview=document.getElementById('videoPreview');
+  const downloadLink=document.getElementById('downloadLink');
   let selectedImages=[];
+  let lastVideoUrl=null;
 
   function renderImages(){
     previewGrid.replaceChildren();
@@ -84,7 +95,7 @@
       previewGrid.append(item);
     });
     uploadStatus.textContent=selectedImages.length
-      ? '已选择 '+selectedImages.length+' 张图片。图片仅在本页预览，尚未发送到 AI 服务。'
+      ? '已选择 '+selectedImages.length+' 张图片。制作过程在本机浏览器中完成，不会上传。'
       : '图片只在当前浏览器中预览，不会上传到服务器。';
   }
 
@@ -110,12 +121,165 @@
     imageInput.value='';
   });
 
-  button.addEventListener('click',()=>{
+  function loadImage(file){
+    return new Promise((resolve,reject)=>{
+      const url=URL.createObjectURL(file);
+      const img=new Image();
+      img.onload=()=>{URL.revokeObjectURL(url);resolve(img);};
+      img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('有图片无法读取：'+file.name));};
+      img.src=url;
+    });
+  }
+
+  function chooseMimeType(){
+    if(!window.MediaRecorder) return '';
+    const candidates=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+    return candidates.find(type=>MediaRecorder.isTypeSupported(type))||'';
+  }
+
+  function drawCover(ctx,img,progress,alpha,canvas){
+    const base=Math.max(canvas.width/img.width,canvas.height/img.height);
+    const zoom=1.025+0.075*progress;
+    const width=img.width*base*zoom;
+    const height=img.height*base*zoom;
+    const drift=Math.sin(progress*Math.PI)*0.025;
+    const x=(canvas.width-width)/2+(canvas.width-width)*drift;
+    const y=(canvas.height-height)/2-(canvas.height-height)*drift*0.55;
+    ctx.globalAlpha=alpha;
+    ctx.drawImage(img,x,y,width,height);
+    ctx.globalAlpha=1;
+  }
+
+  function drawCaption(ctx,text,canvas){
+    if(!text) return;
+    const maxWidth=canvas.width*0.84;
+    const fontSize=Math.max(22,Math.round(canvas.width*0.027));
+    ctx.font='600 '+fontSize+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+    const words=Array.from(text);
+    const lines=[];
+    let line='';
+    for(const char of words){
+      const test=line+char;
+      if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=char;}else{line=test;}
+      if(lines.length>=3) break;
+    }
+    if(line&&lines.length<3) lines.push(line);
+    const lineHeight=fontSize*1.45;
+    const boxHeight=lines.length*lineHeight+fontSize*1.2;
+    const y=canvas.height-boxHeight-canvas.height*0.07;
+    const gradient=ctx.createLinearGradient(0,y,0,canvas.height);
+    gradient.addColorStop(0,'rgba(0,0,0,0)');
+    gradient.addColorStop(0.25,'rgba(0,0,0,.55)');
+    gradient.addColorStop(1,'rgba(0,0,0,.72)');
+    ctx.fillStyle=gradient;
+    ctx.fillRect(0,y,canvas.width,canvas.height-y);
+    ctx.fillStyle='#fff';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    lines.forEach((line,index)=>ctx.fillText(line,canvas.width/2,y+fontSize*0.75+index*lineHeight,maxWidth));
+  }
+
+  async function makeVideo(){
     const prompt=document.getElementById('prompt').value.trim();
     const seconds=Number(document.getElementById('duration').value);
+    const ratio=document.getElementById('ratio').value;
+    if(selectedImages.length===0){
+      message.style.display='block';
+      message.textContent='请先添加至少 1 张图片。第一阶段使用图片制作视频，不会凭空生成 AI 画面。';
+      return;
+    }
+    if(!HTMLCanvasElement.prototype.captureStream||!window.MediaRecorder){
+      message.style.display='block';
+      message.textContent='当前浏览器不支持网页本地录制。请尝试最新版 Chrome 或 Edge；图片不会上传。';
+      return;
+    }
+    const mimeType=chooseMimeType();
+    if(!mimeType){
+      message.style.display='block';
+      message.textContent='当前浏览器没有可用的视频编码格式。请尝试最新版 Chrome 或 Edge。';
+      return;
+    }
+
+    button.disabled=true;
+    button.textContent='正在准备图片…';
     message.style.display='block';
-    message.textContent=!prompt?'请先写下你想生成的画面描述。':seconds<15?'视频时长不能低于 15 秒。':'目前是前端原型：AI 推理服务尚未接入。你选择的 '+selectedImages.length+' 张参考图片仅在本页预览，尚未上传或用于生成，因此现在不会返回视频。';
-  });
+    message.textContent='正在本机读取图片，请保持页面打开。';
+    output.style.display='block';
+    downloadLink.style.display='none';
+    videoPreview.removeAttribute('src');
+    if(lastVideoUrl){URL.revokeObjectURL(lastVideoUrl);lastVideoUrl=null;}
+
+    let stream=null;
+    let recorder=null;
+    try{
+      const images=await Promise.all(selectedImages.map(loadImage));
+      const canvas=document.createElement('canvas');
+      if(ratio==='9:16'){canvas.width=720;canvas.height=1280;}
+      else if(ratio==='1:1'){canvas.width=900;canvas.height=900;}
+      else{canvas.width=1280;canvas.height=720;}
+      const ctx=canvas.getContext('2d',{alpha:false});
+      stream=canvas.captureStream(24);
+      const chunks=[];
+      recorder=new MediaRecorder(stream,{mimeType});
+      recorder.ondataavailable=event=>{if(event.data&&event.data.size)chunks.push(event.data);};
+      const finished=new Promise((resolve,reject)=>{
+        recorder.onstop=()=>resolve(new Blob(chunks,{type:mimeType}));
+        recorder.onerror=()=>reject(new Error('视频录制失败，请重试或换用最新版 Chrome/Edge。'));
+      });
+      const durationMs=seconds*1000;
+      const segmentMs=durationMs/images.length;
+      const fadeMs=Math.min(750,segmentMs*0.28);
+      const started=performance.now();
+      recorder.start(250);
+      button.textContent='正在制作视频…';
+      await new Promise(resolve=>{
+        function frame(now){
+          const elapsed=Math.min(now-started,durationMs);
+          const index=Math.min(images.length-1,Math.floor(elapsed/segmentMs));
+          const local=(elapsed-index*segmentMs)/segmentMs;
+          ctx.fillStyle='#080a10';
+          ctx.fillRect(0,0,canvas.width,canvas.height);
+          drawCover(ctx,images[index],Math.min(1,local),1,canvas);
+          const fadeStart=segmentMs-fadeMs;
+          if(index<images.length-1&&elapsed-index*segmentMs>fadeStart){
+            const fade=(elapsed-index*segmentMs-fadeStart)/fadeMs;
+            drawCover(ctx,images[index+1],Math.min(1,fade),Math.min(1,fade),canvas);
+          }
+          drawCaption(ctx,prompt,canvas);
+          const percent=Math.min(100,Math.round(elapsed/durationMs*100));
+          outputInfo.textContent='本地制作中：'+percent+'% · '+seconds+' 秒 · '+images.length+' 张图片 · '+mimeType.split(';')[0];
+          message.textContent='正在本机制作视频：'+percent+'%。请保持页面打开，不要锁屏。';
+          if(elapsed>=durationMs){resolve();return;}
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      });
+      recorder.stop();
+      const blob=await finished;
+      if(!blob.size) throw new Error('没有生成有效的视频文件，请重试。');
+      lastVideoUrl=URL.createObjectURL(blob);
+      videoPreview.src=lastVideoUrl;
+      videoPreview.load();
+      const extension=mimeType.includes('mp4')?'mp4':'webm';
+      downloadLink.href=lastVideoUrl;
+      downloadLink.download='ai-video-workshop-'+Date.now()+'.'+extension;
+      downloadLink.textContent='下载视频（'+extension.toUpperCase()+'）';
+      downloadLink.style.display='inline-flex';
+      outputInfo.textContent='制作完成 · '+seconds+' 秒 · '+images.length+' 张图片 · '+(blob.size/1024/1024).toFixed(1)+' MB';
+      message.textContent='视频制作完成！你可以先预览，再点击下载保存。';
+      videoPreview.scrollIntoView({behavior:'smooth',block:'center'});
+    }catch(error){
+      if(recorder&&recorder.state!=='inactive'){try{recorder.stop();}catch(e){}}
+      message.textContent=error.message||'制作失败，请重试。';
+      outputInfo.textContent='制作未完成。';
+    }finally{
+      if(stream) stream.getTracks().forEach(track=>track.stop());
+      button.disabled=false;
+      button.textContent='重新制作视频';
+    }
+  }
+
+  button.addEventListener('click',makeVideo);
 </script>
 </body>
 </html>
