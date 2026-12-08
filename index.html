@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10131c">
+  <meta name="description" content="AI 视频工坊：面向手机浏览器的开源文生视频项目原型。">
+  <title>AI 视频工坊</title>
+  <style>
+    :root{color-scheme:dark;--bg:#10131c;--panel:#191e2b;--line:#30384b;--muted:#9ca8bd;--text:#f4f6fb;--accent:#8b7cff;--cyan:#61d8d1}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 420px at 90% -10%,#342d68 0%,transparent 60%),var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    main{width:min(760px,100%);margin:auto;padding:28px 18px 56px}.top{display:flex;align-items:center;gap:12px;margin:8px 0 28px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--cyan));display:grid;place-items:center;color:#10131c;font-size:23px;font-weight:900}
+    h1{font-size:25px;margin:0;letter-spacing:.2px}.sub{color:var(--muted);font-size:13px;margin-top:2px}.panel{background:rgba(25,30,43,.94);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 16px 45px #0003}
+    .notice{border:1px solid #7668d8;background:#29264a;border-radius:14px;padding:13px 14px;color:#e4e0ff;font-size:13px;margin-bottom:18px}
+    label{display:block;font-weight:650;margin:18px 0 8px}.hint{font-size:12px;color:var(--muted);font-weight:400}textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;background:#111622;color:var(--text);font:inherit;padding:13px;outline:none}textarea{min-height:132px;resize:vertical}textarea:focus,select:focus{border-color:var(--accent)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pill{border:1px solid #3c4560;border-radius:999px;padding:7px 11px;color:#d8dcf0;font-size:12px;display:inline-block;margin:5px 5px 0 0}
+    button{width:100%;border:0;border-radius:13px;padding:15px;margin-top:22px;background:linear-gradient(100deg,var(--accent),#6b9cfb);color:white;font-size:16px;font-weight:750}
+    button:active{transform:scale(.99)}.result{display:none;margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:13px;color:#f7df9b;background:#302a1d;font-size:13px}
+    footer{color:var(--muted);font-size:12px;text-align:center;margin:22px 8px}a{color:#b9b0ff}
+    @media(max-width:480px){main{padding:22px 14px 40px}.panel{padding:16px}.row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <header class="top"><div class="logo">▶</div><div><h1>AI 视频工坊</h1><div class="sub">把文字，变成你的下一段影像</div></div></header>
+  <section class="panel">
+    <div class="notice">🚧 <strong>开发预览版</strong><br>这是项目的手机端界面原型，尚未连接 AI 推理服务。当前不会伪造生成结果，也不会向你收取费用。</div>
+    <label for="prompt">描述你想生成的画面</label>
+    <textarea id="prompt" maxlength="2000" placeholder="例如：雨后的未来城市街道，霓虹灯倒映在湿润的地面，一位撑着透明雨伞的行人缓缓走过，电影感镜头……"></textarea>
+    <div class="row">
+      <div><label for="duration">视频时长 <span class="hint">（最低 15 秒）</span></label><select id="duration"><option value="15">15 秒</option><option value="20">20 秒</option><option value="30">30 秒</option><option value="45">45 秒</option><option value="60">60 秒</option></select></div>
+      <div><label for="ratio">画面比例</label><select id="ratio"><option value="16:9">横屏 16:9</option><option value="9:16">竖屏 9:16</option><option value="1:1">正方形 1:1</option></select></div>
+    </div>
+    <label>项目承诺</label>
+    <span class="pill">至少 15 秒</span><span class="pill">不接付费 API</span><span class="pill">不租付费算力</span><span class="pill">不添加平台水印</span>
+    <button id="generate" type="button">生成视频（服务尚未接入）</button>
+    <div class="result" id="message" role="status"></div>
+  </section>
+  <footer>开源项目原型 · <a href="https://github.com/juse363/ai-video-workshop">查看 GitHub 仓库</a><br>网页托管不等于 AI 模型推理；真正生成需要可用的本地算力。</footer>
+</main>
+<script>
+  const button=document.getElementById('generate');
+  const message=document.getElementById('message');
+  button.addEventListener('click',()=>{
+    const prompt=document.getElementById('prompt').value.trim();
+    const seconds=Number(document.getElementById('duration').value);
+    message.style.display='block';
+    message.textContent=!prompt?'请先写下你想生成的画面描述。':seconds<15?'视频时长不能低于 15 秒。':'目前是前端原型：AI 推理服务尚未接入，因此没有开始生成，也不会返回假视频。项目下一步需要解决零付费算力的实际运行环境。';
+  });
+</script>
+</body>
+</html>
