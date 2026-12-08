@@ -214,11 +214,11 @@
     try{
       const images=await Promise.all(selectedImages.map(loadImage));
       const canvas=document.createElement('canvas');
-      if(ratio==='9:16'){canvas.width=720;canvas.height=1280;}
-      else if(ratio==='1:1'){canvas.width=900;canvas.height=900;}
-      else{canvas.width=1280;canvas.height=720;}
+      if(ratio==='9:16'){canvas.width=480;canvas.height=854;}
+      else if(ratio==='1:1'){canvas.width=600;canvas.height=600;}
+      else{canvas.width=854;canvas.height=480;}
       const ctx=canvas.getContext('2d',{alpha:false});
-      stream=canvas.captureStream(24);
+      stream=canvas.captureStream(15);
       const chunks=[];
       recorder=new MediaRecorder(stream,{mimeType});
       recorder.ondataavailable=event=>{if(event.data&&event.data.size)chunks.push(event.data);};
@@ -247,7 +247,7 @@
           }
           drawCaption(ctx,prompt,canvas);
           const percent=Math.min(100,Math.round(elapsed/durationMs*100));
-          outputInfo.textContent='本地制作中：'+percent+'% · '+seconds+' 秒 · '+images.length+' 张图片 · '+mimeType.split(';')[0];
+          outputInfo.textContent='本地制作中：'+percent+'% · '+seconds+' 秒 · '+images.length+' 张图片 · 15 fps · '+mimeType.split(';')[0];
           message.textContent='正在本机制作视频：'+percent+'%。请保持页面打开，不要锁屏。';
           if(elapsed>=durationMs){resolve();return;}
           requestAnimationFrame(frame);
@@ -265,7 +265,7 @@
       downloadLink.download='ai-video-workshop-'+Date.now()+'.'+extension;
       downloadLink.textContent='下载视频（'+extension.toUpperCase()+'）';
       downloadLink.style.display='inline-flex';
-      outputInfo.textContent='制作完成 · '+seconds+' 秒 · '+images.length+' 张图片 · '+(blob.size/1024/1024).toFixed(1)+' MB';
+      outputInfo.textContent='制作完成 · '+seconds+' 秒 · '+images.length+' 张图片 · 15 fps · '+(blob.size/1024/1024).toFixed(1)+' MB';
       message.textContent='视频制作完成！你可以先预览，再点击下载保存。';
       videoPreview.scrollIntoView({behavior:'smooth',block:'center'});
     }catch(error){
