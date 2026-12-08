@@ -25,7 +25,7 @@
 <main>
   <header class="top"><div class="logo">▶</div><div><h1>AI 视频工坊</h1><div class="sub">把文字，变成你的下一段影像</div></div></header>
   <section class="panel">
-    <div class="notice">🚧 <strong>开发预览版</strong><br>第一阶段：使用你自己的图片，在浏览器本地制作带动态运镜的幻灯片视频。不上传图片、不调用付费 API、不租用算力。此功能不是 AI 文生视频。</div>
+    <div class="notice">🚧 <strong>开发预览版</strong><br>第一阶段：使用你自己的图片，在浏览器本地制作带动态运镜的幻灯片视频。不上传图片、不调用付费 API、不租用算力。此功能不是 AI 文生视频。可选择自动推拉、横移和斜向运镜，并添加电影画幅与暗角效果。</div>
     <label for="prompt">描述你想生成的画面</label>
     <textarea id="prompt" maxlength="2000" placeholder="例如：雨后的未来城市街道，霓虹灯倒映在湿润的地面，一位撑着透明雨伞的行人缓缓走过，电影感镜头……"></textarea>
 
@@ -42,6 +42,10 @@
     <div class="row">
       <div><label for="duration">视频时长 <span class="hint">（最低 15 秒）</span></label><select id="duration"><option value="15">15 秒</option><option value="20">20 秒</option><option value="30">30 秒</option><option value="45">45 秒</option><option value="60">60 秒</option></select></div>
       <div><label for="ratio">画面比例</label><select id="ratio"><option value="16:9">横屏 16:9</option><option value="9:16">竖屏 9:16</option><option value="1:1">正方形 1:1</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="motion">镜头运镜</label><select id="motion"><option value="auto">自动电影运镜</option><option value="push">缓慢推近</option><option value="pull">缓慢拉远</option><option value="left">向左横移</option><option value="right">向右横移</option><option value="diagonal">斜向移动</option></select></div>
+      <div><label for="look">画面风格</label><select id="look"><option value="cinema">电影感（暗角＋宽银幕）</option><option value="warm">暖色胶片感</option><option value="clean">清晰自然</option></select></div>
     </div>
     <label>项目承诺</label>
     <span class="pill">至少 15 秒</span><span class="pill">不接付费 API</span><span class="pill">不租付费算力</span><span class="pill">不添加平台水印</span>
@@ -137,17 +141,46 @@
     return candidates.find(type=>MediaRecorder.isTypeSupported(type))||'';
   }
 
-  function drawCover(ctx,img,progress,alpha,canvas){
+  function easeInOut(value){
+    return value<0.5?4*value*value*value:1-Math.pow(-2*value+2,3)/2;
+  }
+
+  function drawCover(ctx,img,progress,alpha,canvas,motion,index){
+    const t=easeInOut(Math.max(0,Math.min(1,progress)));
     const base=Math.max(canvas.width/img.width,canvas.height/img.height);
-    const zoom=1.025+0.075*progress;
+    const mode=motion==='auto'?['push','pull','left','right','diagonal'][index%5]:motion;
+    let zoom=1.10;
+    let panX=0,panY=0;
+    if(mode==='push') zoom=1.035+0.085*t;
+    if(mode==='pull') zoom=1.12-0.085*t;
+    if(mode==='left'){zoom=1.105;panX=0.075-0.15*t;}
+    if(mode==='right'){zoom=1.105;panX=-0.075+0.15*t;}
+    if(mode==='diagonal'){zoom=1.04+0.065*t;panX=-0.045+0.09*t;panY=0.035-0.07*t;}
     const width=img.width*base*zoom;
     const height=img.height*base*zoom;
-    const drift=Math.sin(progress*Math.PI)*0.025;
-    const x=(canvas.width-width)/2+(canvas.width-width)*drift;
-    const y=(canvas.height-height)/2-(canvas.height-height)*drift*0.55;
+    const x=(canvas.width-width)/2+(canvas.width-width)*panX;
+    const y=(canvas.height-height)/2+(canvas.height-height)*panY;
     ctx.globalAlpha=alpha;
     ctx.drawImage(img,x,y,width,height);
     ctx.globalAlpha=1;
+  }
+
+  function drawFilmLook(ctx,canvas,look){
+    if(look==='clean') return;
+    if(look==='warm'){
+      ctx.fillStyle='rgba(255,174,96,.075)';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+    }else{
+      const vignette=ctx.createRadialGradient(canvas.width/2,canvas.height/2,canvas.height*.12,canvas.width/2,canvas.height/2,canvas.width*.68);
+      vignette.addColorStop(0,'rgba(0,0,0,0)');
+      vignette.addColorStop(1,'rgba(0,0,0,.48)');
+      ctx.fillStyle=vignette;
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+    }
+    const bar=Math.round(canvas.height*.055);
+    ctx.fillStyle='#050609';
+    ctx.fillRect(0,0,canvas.width,bar);
+    ctx.fillRect(0,canvas.height-bar,canvas.width,bar);
   }
 
   function drawCaption(ctx,text,canvas){
@@ -183,6 +216,8 @@
     const prompt=document.getElementById('prompt').value.trim();
     const seconds=Number(document.getElementById('duration').value);
     const ratio=document.getElementById('ratio').value;
+    const motion=document.getElementById('motion').value;
+    const look=document.getElementById('look').value;
     if(selectedImages.length===0){
       message.style.display='block';
       message.textContent='请先添加至少 1 张图片。第一阶段使用图片制作视频，不会凭空生成 AI 画面。';
@@ -239,15 +274,16 @@
           const local=(elapsed-index*segmentMs)/segmentMs;
           ctx.fillStyle='#080a10';
           ctx.fillRect(0,0,canvas.width,canvas.height);
-          drawCover(ctx,images[index],Math.min(1,local),1,canvas);
+          drawCover(ctx,images[index],Math.min(1,local),1,canvas,motion,index);
           const fadeStart=segmentMs-fadeMs;
           if(index<images.length-1&&elapsed-index*segmentMs>fadeStart){
             const fade=(elapsed-index*segmentMs-fadeStart)/fadeMs;
-            drawCover(ctx,images[index+1],Math.min(1,fade),Math.min(1,fade),canvas);
+            drawCover(ctx,images[index+1],Math.min(1,fade),Math.min(1,fade),canvas,motion,index+1);
           }
+          drawFilmLook(ctx,canvas,look);
           drawCaption(ctx,prompt,canvas);
           const percent=Math.min(100,Math.round(elapsed/durationMs*100));
-          outputInfo.textContent='本地制作中：'+percent+'% · '+seconds+' 秒 · '+images.length+' 张图片 · 15 fps · '+mimeType.split(';')[0];
+          outputInfo.textContent='本地制作中：'+percent+'% · '+seconds+' 秒 · '+images.length+' 张图片 · '+(motion==='auto'?'自动运镜':motion)+' · 15 fps · '+mimeType.split(';')[0];
           message.textContent='正在本机制作视频：'+percent+'%。请保持页面打开，不要锁屏。';
           if(elapsed>=durationMs){resolve();return;}
           requestAnimationFrame(frame);
@@ -265,7 +301,7 @@
       downloadLink.download='ai-video-workshop-'+Date.now()+'.'+extension;
       downloadLink.textContent='下载视频（'+extension.toUpperCase()+'）';
       downloadLink.style.display='inline-flex';
-      outputInfo.textContent='制作完成 · '+seconds+' 秒 · '+images.length+' 张图片 · 15 fps · '+(blob.size/1024/1024).toFixed(1)+' MB';
+      outputInfo.textContent='制作完成 · '+seconds+' 秒 · '+images.length+' 张图片 · '+(look==='cinema'?'电影画幅':look==='warm'?'暖色胶片':'自然色调')+' · 15 fps · '+(blob.size/1024/1024).toFixed(1)+' MB';
       message.textContent='视频制作完成！你可以先预览，再点击下载保存。';
       videoPreview.scrollIntoView({behavior:'smooth',block:'center'});
     }catch(error){
