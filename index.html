@@ -13,7 +13,7 @@
     h1{font-size:25px;margin:0;letter-spacing:.2px}.sub{color:var(--muted);font-size:13px;margin-top:2px}.panel{background:rgba(25,30,43,.94);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 16px 45px #0003}
     .notice{border:1px solid #7668d8;background:#29264a;border-radius:14px;padding:13px 14px;color:#e4e0ff;font-size:13px;margin-bottom:18px}
     label{display:block;font-weight:650;margin:18px 0 8px}.hint{font-size:12px;color:var(--muted);font-weight:400}textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;background:#111622;color:var(--text);font:inherit;padding:13px;outline:none}textarea{min-height:132px;resize:vertical}textarea:focus,select:focus{border-color:var(--accent)}
-    .upload-box{border:1px dashed #59627c;border-radius:14px;background:#131927;padding:16px;text-align:center}.upload-icon{font-size:26px;margin-bottom:5px}.upload-copy{font-size:13px;color:var(--muted);margin:0 0 12px}.upload-button{display:inline-flex;align-items:center;justify-content:center;width:auto;margin:0;padding:10px 16px;border:1px solid #6258a8;border-radius:10px;background:#29264a;color:#eeeaff;font-size:14px;font-weight:650;cursor:pointer}.upload-button:active{transform:scale(.99)}.file-input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}.preview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:13px;text-align:left}.preview-item{position:relative;min-width:0}.preview-item img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.remove-image{position:absolute;top:5px;right:5px;width:26px;height:26px;margin:0;padding:0;border-radius:50%;background:#111a;color:white;font-size:17px;line-height:1;cursor:pointer}.file-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:11px;margin-top:4px}.upload-status{font-size:12px;color:var(--muted);margin:10px 0 0}
+    .upload-box{border:1px dashed #59627c;border-radius:14px;background:#131927;padding:16px;text-align:center}.upload-icon{font-size:26px;margin-bottom:5px}.upload-copy{font-size:13px;color:var(--muted);margin:0 0 12px}.upload-button{display:inline-flex;align-items:center;justify-content:center;width:auto;margin:0;padding:10px 16px;border:1px solid #6258a8;border-radius:10px;background:#29264a;color:#eeeaff;font-size:14px;font-weight:650;cursor:pointer}.upload-button:active{transform:scale(.99)}.file-input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}.preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px;text-align:left}.preview-item{position:relative;min-width:0}.preview-item img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.remove-image{position:absolute;top:5px;right:5px;width:26px;height:26px;margin:0;padding:0;border-radius:50%;background:#111a;color:white;font-size:17px;line-height:1;cursor:pointer}.file-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:11px;margin-top:4px}.upload-status{font-size:12px;color:var(--muted);margin:10px 0 0}
     .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pill{border:1px solid #3c4560;border-radius:999px;padding:7px 11px;color:#d8dcf0;font-size:12px;display:inline-block;margin:5px 5px 0 0}
     button.generate{width:100%;border:0;border-radius:13px;padding:15px;margin-top:22px;background:linear-gradient(100deg,var(--accent),#6b9cfb);color:white;font-size:16px;font-weight:750}
     button:active{transform:scale(.99)}.result{display:none;margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:13px;color:#f7df9b;background:#302a1d;font-size:13px}
@@ -29,7 +29,7 @@
     <label for="prompt">描述你想生成的画面</label>
     <textarea id="prompt" maxlength="2000" placeholder="例如：雨后的未来城市街道，霓虹灯倒映在湿润的地面，一位撑着透明雨伞的行人缓缓走过，电影感镜头……"></textarea>
 
-    <label>添加参考图片 <span class="hint">（可选，最多 4 张）</span></label>
+    <label>添加参考图片 <span class="hint">（可选，最多 9 张）</span></label>
     <div class="upload-box">
       <div class="upload-icon">🖼️</div>
       <p class="upload-copy">选择照片作为视频画面参考，支持 JPG、PNG、WebP 等常见图片格式</p>
@@ -97,14 +97,14 @@
         uploadStatus.textContent='有图片超过 10 MB，已跳过。请选较小的图片。';
         continue;
       }
-      if(selectedImages.length>=4) break;
+      if(selectedImages.length>=9) break;
       if(!selectedImages.some(item=>item.name===file.name&&item.size===file.size)){
         selectedImages.push(file);
         added++;
       }
     }
-    if(selectedImages.length>=4&&incoming.length>added){
-      uploadStatus.textContent='最多添加 4 张图片，已达到上限。';
+    if(selectedImages.length>=9&&incoming.length>added){
+      uploadStatus.textContent='最多添加 9 张图片，已达到上限。';
     }
     renderImages();
     imageInput.value='';
